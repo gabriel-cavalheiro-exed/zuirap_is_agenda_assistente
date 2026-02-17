@@ -1,0 +1,191 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "br.com.gamma.zuirapisagendaassistente",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "edc13f29-187e-467c-91fa-90e216d3c3e6"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_is_agenda_assistente_o4/srvd/sap/zui_is_agenda_assistente/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZUI_IS_AGEND_ASS-manage": {
+          "semanticObject": "ZUI_IS_AGEND_ASS",
+          "action": "manage",
+          "title": "{{ZUI_IS_AGEND_ASS-manage.flpTitle}}",
+          "subTitle": "{{ZUI_IS_AGEND_ASS-manage.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.6",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "br.com.gamma.zuirapisagendaassistente.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsBeginExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsEndExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZC_IS_AGENDA_ASSISTENTEList",
+          "target": [
+            "ZC_IS_AGENDA_ASSISTENTEList"
+          ]
+        },
+        {
+          "pattern": "ZC_IS_AGENDA_ASSISTENTE({key}):?query:",
+          "name": "ZC_IS_AGENDA_ASSISTENTEObjectPage",
+          "target": [
+            "ZC_IS_AGENDA_ASSISTENTEList",
+            "ZC_IS_AGENDA_ASSISTENTEObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "ZC_IS_AGENDA_ASSISTENTEList": {
+          "type": "Component",
+          "id": "ZC_IS_AGENDA_ASSISTENTEList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZC_IS_AGENDA_ASSISTENTE",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZC_IS_AGENDA_ASSISTENTE": {
+                  "detail": {
+                    "route": "ZC_IS_AGENDA_ASSISTENTEObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "enableExport": true,
+                    "selectAll": false,
+                    "selectionMode": "Single"
+                  }
+                }
+              },
+              "initialLoad": "Enabled"
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "ZC_IS_AGENDA_ASSISTENTEObjectPage": {
+          "type": "Component",
+          "id": "ZC_IS_AGENDA_ASSISTENTEObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZC_IS_AGENDA_ASSISTENTE"
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/ZC_IS_AGENDA_ASSISTENTE({key})"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
